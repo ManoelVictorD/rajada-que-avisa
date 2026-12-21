@@ -15,7 +15,7 @@ inexistente, nunca por improbabilidade.
 | ESP-06 | Dados e BI | PASSA | contexto epidemiológico datado com fonte e frescor executável, simulador declarado como simulador |
 | ESP-07 | Mobile | PASSA | responsivo web, manifest e service worker provados; app de loja N/A por superfície inexistente |
 | ESP-08 | Desktop | N/A | sem app desktop empacotado, superfície inexistente |
-| ESP-09 | IoT e embarcado | PASSA | anemômetro reed com supervisão de fim de linha, histerese, watchdog, maior rajada em NVS, OTA desligado com ADR; bancada descrita |
+| ESP-09 | IoT e embarcado | PARCIAL | anemômetro reed com supervisão de fim de linha, histerese, watchdog, maior rajada em NVS, OTA desligado com ADR; bancada descrita |
 | ESP-10 | Cloud, DevOps e SRE | PASSA | CI com PlatformIO e Unity, Pages, uptime horário, custo zero |
 | ESP-11 | Segurança ofensiva | PASSA | cabo rompido, oscilação na borda do limiar, token errado, webhook público, CSV hostil e resposta sem conferência de fixação atacados em teste |
 | ESP-12 | Segurança defensiva | PASSA | sem credencial padrão, fail-closed, gitleaks, TruffleHog, ZAP, canário A49 |
@@ -160,3 +160,7 @@ Abertos nomeados, sem fingir bancada que nao existe:
   liberando comando ou segredo somente apos a atestacao.
 - HIL e bancada real: aberto. Os testes desta passada sao de host
   (Unity nativo no CI); nenhum aparelho fisico foi exercitado.
+
+## Correção de rótulo em 2026-12-21 (verificação cética independente)
+
+O veredito ESP-09 sai de PASSA para PARCIAL. Aplicados e testados em host: watchdog, LWT onde há MQTT, lógica de anti-rollback (hoje só detecção e registro na partida, sem recusar a instalação) e protocolo de atestação de software (sem verificador em produção liberando comando ou segredo). Abertos de núcleo nomeados: OTA assinado A/B com verificação no aparelho, secure boot em hardware (eFuse e flash encryption em aparelho real), raiz de atestação em hardware onde aplicável (elemento seguro ou eFuse com chave não extraível) e HIL/bancada real com aparelho físico exercitado. Dono: passadas ESP-09 dos especialistas; prazo de revisão: 2026-12-28, com o que depender de aparelho físico reavaliado e registrado nessa data. Nenhum código foi alterado nesta correção, só o rótulo honesto.
