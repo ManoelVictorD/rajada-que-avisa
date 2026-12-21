@@ -131,3 +131,32 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; limiares determinísticos por estrutura e contexto com validade. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.
+
+## ESP-09 2026-12-21 13:30 (frente E, IoT e embarcados)
+
+Estado conferido no HEAD remoto antes desta passada e corrigido no
+codigo, nao so neste documento:
+
+| Item | Estado |
+|---|---|
+| Watchdog no firmware | ja existente no codigo (30 s, reset no loop) |
+| LWT (Last Will) | sem MQTT: LWT N/A por superficie inexistente |
+| Anti-rollback | aplicado: sequencia monotonica de versao (kFirmwareSeqEsp09) persistida em NVS no namespace esp09, downgrade recusado e upgrade aceito na logica pura firmware/src/esp09_guard.h, com teste firmware/test/test_esp09 (downgrade recusado, upgrade e mesma sequencia aceitos, sequencia persistida nunca recua) |
+| Atestacao remota (RFC 9334, A159) | N/A justificado: sem comando de entrada e sem MQTT, webhook local de saida apenas |
+
+Abertos nomeados, sem fingir bancada que nao existe:
+
+- OTA assinado A/B: aberto. Falta particao A/B, imagem assinada com
+  verificacao no aparelho e bancada para provar troca e retorno. Sem
+  isso, a recusa de downgrade vale na logica e na deteccao da partida
+  (sequencia persistida maior sinaliza e registra), nao na instalacao.
+- Secure boot em hardware: aberto. Falta gravar efuse de secure boot
+  e flash encryption em aparelho real e provar a partida recusando
+  imagem nao assinada. Nenhuma evidencia de bancada ou efuse existe
+  hoje neste repo.
+- Atestacao com raiz de confianca em hardware: aberto onde aplicavel.
+  A chave do aparelho e a medicao hoje sao de software; falta elemento
+  seguro ou efuse com chave nao extraivel e verificador em producao
+  liberando comando ou segredo somente apos a atestacao.
+- HIL e bancada real: aberto. Os testes desta passada sao de host
+  (Unity nativo no CI); nenhum aparelho fisico foi exercitado.
