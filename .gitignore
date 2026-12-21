@@ -7,3 +7,6 @@ firmware/.pio/
 firmware/src/secrets.h
 *.log
 .DS_Store
+.esp09-verificador-estado.json
+*.ota
+secure_boot_signing_key.pem
