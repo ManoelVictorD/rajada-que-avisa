@@ -1,0 +1,133 @@
+# Especialistas por disciplina: rajada-que-avisa (A110)
+
+Camada adicional aos 9 auditores AUD-01 a AUD-09 e à auditoria
+mecânica. Nascimento em 21/12/2026, sobre o scaffold elevado no mesmo
+dia. Departamento sem superfície é N/A justificado por superfície
+inexistente, nunca por improbabilidade.
+
+| ID | Departamento | Veredito | Referência, decisão e evidência |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | alerta regional não mede a rajada da rua; decisão: medir no ponto e cruzar com o limiar da estrutura, com resposta registrada |
+| ESP-02 | Arquitetura | PASSA | núcleo puro JS e C++ espelhado, firmware sem biblioteca externa, web estática sem runtime |
+| ESP-03 | UX e design system | PASSA | estação de sinalização com biruta viva, tokens versionados em web/styles.css, estados completos |
+| ESP-04 | Front-end | PASSA | textContent apenas, innerHTML proibido por lint, CSP fechada, console zero |
+| ESP-05 | Back-end e API | PASSA | interface LAN com token em tempo constante e webhook só privado, documentados e testados |
+| ESP-06 | Dados e BI | PASSA | contexto epidemiológico datado com fonte e frescor executável, simulador declarado como simulador |
+| ESP-07 | Mobile | PASSA | responsivo web, manifest e service worker provados; app de loja N/A por superfície inexistente |
+| ESP-08 | Desktop | N/A | sem app desktop empacotado, superfície inexistente |
+| ESP-09 | IoT e embarcado | PASSA | anemômetro reed com supervisão de fim de linha, histerese, watchdog, maior rajada em NVS, OTA desligado com ADR; bancada descrita |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | CI com PlatformIO e Unity, Pages, uptime horário, custo zero |
+| ESP-11 | Segurança ofensiva | PASSA | cabo rompido, oscilação na borda do limiar, token errado, webhook público, CSV hostil e resposta sem conferência de fixação atacados em teste |
+| ESP-12 | Segurança defensiva | PASSA | sem credencial padrão, fail-closed, gitleaks, TruffleHog, ZAP, canário A49 |
+| ESP-13 | Privacidade e LGPD | PASSA | dado fica no aparelho e no navegador; sem nuvem, sem telemetria de terceiros, sem IA |
+| ESP-14 | QA todas as camadas | PASSA | matriz de testes com Unity, node:test, fuzz, mutação, axe e regressão visual |
+| ESP-15 | Performance | PASSA | orçamento web medido com ratchet; firmware sem biblioteca externa |
+| ESP-16 | Acessibilidade | PASSA | axe nos 3 viewports, contraste AA, teclado provado, aria-live no estado |
+| ESP-17 | Código limpo | PASSA | lint e tipos reais, UI abaixo de 500 linhas, resíduo de modelo zero no grep |
+| ESP-18 | Documentação e DX | PASSA | README com materiais, ligação, calibração e limites honestos |
+| ESP-19 | Release e supply chain | PASSA | Actions por SHA com actions.lock, Dependabot com cooldown, SBOM, Socket, gitleaks e TruffleHog |
+| ESP-20 | Observabilidade e incidente | PASSA | status LAN, serial sem segredo, plano de incidente, uptime com issue de alerta |
+| ESP-21 | Dados, ML e IA | N/A | sem modelo, ML ou IA própria, superfície inexistente |
+
+Canário A49 presente em README.md e THREAT-MODEL.md, conferido por
+leitura de arquivo; URL nunca acessada.
+
+## Práticas itemizadas ESP-08 a ESP-14 (baseline A127/A128, 2026-12-20)
+
+Veredito prática a prática, aplicável onde a superfície existe e N/A
+só por superfície inexistente, conferido ao vivo nesta passada.
+
+- ESP-08 Desktop: N/A, sem aplicativo desktop empacotado: superfície inexistente.
+- ESP-09 IoT/embarcado: firmware ESP32 com watchdog de 30 segundos, modo seguro sem rede (LED, buzzer e botão), segredo fora do firmware (`secrets.h` do dono, sem credencial padrão), OTA desligado por ADR até existir assinatura verificada, motivo do último reinício registrado no serial (inclui brownout) e uptime no status como heartbeat local; MQTT é N/A sem broker, logo LWT, QoS e ACL de tópico são N/A; TLS é N/A sem cliente TLS, o webhook só aceita endereço privado e o token vai só na rede local; relógio sincronizado antes de validar certificado é N/A sem validação de certificado; secure boot com raiz de confiança é elevação nomeada em `docs/FIRMWARE.md` (queima de eFuse é irreversível e decisão do dono do aparelho); SBOM do firmware coberto pelo SBOM da release.
+
+- ESP-10 Cloud/DevOps/SRE: sem servidor próprio nem nuvem paga; IaC,
+  multi-AZ, IAM, cofre de segredo de nuvem, drift e FinOps são N/A por
+  superfície inexistente (custo zero, GitHub Pages e Actions). SLO e
+  orçamento de erro em `docs/SLO.md`, rollback em `docs/ROLLBACK.md`,
+  entrega progressiva com canary de tráfego é N/A sem tráfego próprio:
+  a promoção é o merge com CI verde e o rollback é a release anterior.
+  Game day de resiliência é N/A sem serviço operado; a resiliência
+  provada é a recuperação pela release anterior.
+- ESP-11 Segurança ofensiva: superfície mapeada e ameaças em
+  `THREAT-MODEL.md` (leitura STRIDE por ativo e fronteira), classes
+  IDOR, corrida e exfiltração tratadas conforme a superfície abaixo,
+  red team do próprio produto registrado em `docs/TESTE-ADVERSARIO.md`
+  quando existe e purple team como validação de detecção pelo canário
+  A49 e pelos scanners bloqueantes do CI.
+- ESP-12 AppSec: OWASP SAMM como referência de maturidade; SCA com
+  ferramenta e gate nomeados no CI (Dependabot com cooldown, Socket,
+  Trivy e auditoria do ecossistema), DAST ZAP com `fail_action: true` e
+  `.zap/rules.tsv` só com header impossível no GitHub Pages, lockfile
+  íntegro conferido na instalação do CI, assinatura de artefato pela
+  atestação do workflow de release com SBOM. VEX é N/A sem advisory não
+  aplicável aberto; havendo um, o VEX nasce com ele. Análise de
+  alcançabilidade: CodeQL e Semgrep no código próprio; govulncheck é
+  N/A sem Go. Revisão obrigatória de pull request é N/A sem time: o
+  gate é o CI bloqueante com CODEOWNERS.
+- ESP-14 QA: pirâmide declarada em `docs/MATRIZ-TESTES.md` (muita
+  unidade, integração e adversarial no meio, E2E e visual no topo),
+  flaky zero: quarentena só com dono e prazo escritos na matriz, nunca
+  teste desligado em silêncio; dados de teste isolados, sintéticos e
+  limpos após a rodada; teste exploratório por sessão com charter
+  registrado na matriz quando a superfície de UI muda.
+- ESP-11 (superfície deste repositório): sem conta, IDOR é N/A; corrida entre botão, sensor e rede contida pelo debounce e pela escrita conservadora na NVS; exfiltração contida pelo webhook só privado e pelo token em tempo constante.
+- ESP-13 Privacidade/LGPD/governança de IA Aplicada: dado fica no aparelho e no navegador, nenhum dado pessoal tratado, retenção local sob controle do dono, zero telemetria de terceiros, sem IA própria nem decisão automatizada sobre pessoa, Shadow AI N/A.
+
+## Práticas itemizadas ESP-15 a ESP-21 (baseline A129/A130, 2026-12-20)
+
+Veredito prática a prática, aplicável onde a superfície existe e N/A
+só por superfície inexistente, conferido ao vivo nesta passada.
+
+- ESP-15 Performance: aplicado. Orçamento medido no CI e
+  `lighthouserc.json` com LCP até 2,5 s, CLS até 0,1, bloqueio até
+  200 ms e teto de JavaScript e CSS do resumo de recursos.
+  Core Web Vitals de campo medidos no aparelho por
+  `observabilidade-ui.js`, com diagnóstico de INP por Long Animation
+  Frames: quadro acima de 50 ms com bloqueio e script causador.
+  RAIL, CSS crítico, preload, cache e perfil antes de otimizar
+  declarados em `docs/PERFORMANCE.md`; teste de carga HTTP é superfície inexistente sem serviço em rede para carregar; o orçamento medido de tamanho e tempo é a trava. HTTP/2 ou superior é o
+  do GitHub Pages onde a demonstração mora, sem servidor próprio
+  para declarar; índice de banco e N+1 são N/A sem banco próprio.
+- ESP-16 Acessibilidade: aplicado e verificado. Skip link com âncora
+  real, landmarks, rótulos e regiões vivas nomeados, foco visível,
+  alvo de toque de 44 por 44 px e linguagem simples. Critérios novos
+  da WCAG 2.2 conferidos um a um: foco não obscurecido (2.4.11) sem
+  elemento fixo cobrindo o foco e com margem de rolagem nos alvos,
+  arrastar com alternativa de toque simples (2.5.7) sem gesto de
+  arrastar obrigatório, alvo mínimo (2.5.8) acima do piso interno de
+  44, ajuda consistente (3.2.6) no mesmo lugar em toda tela, entrada
+  redundante evitada (3.3.7) sem pedir de novo o que já foi dado e
+  autenticação acessível (3.3.8) sem teste de memória onde houver
+  entrada. Axe executável e teclado conferidos no CI.
+- ESP-17 Código limpo: aplicado. `.editorconfig` e `.gitattributes`
+  presentes, lint, formato e typecheck reais reprovando no CI,
+  cache e artefato gerado fora do versionamento, conventional
+  commits declarados no `CONTRIBUTING.md`, refatoração protegida por
+  teste de caracterização antes de mexer no comportamento. Knip executável no CI com entradas declaradas em `knip.json`, achado removido ou justificado um a um, com sem exceção declarada.
+- ESP-18 Documentação e DX: aplicado. README com o que é, por que,
+  como usar e captura da interface; `CONTRIBUTING.md`,
+  `CODE_OF_CONDUCT.md`, templates de issue e de pull request,
+  `CHANGELOG.md` no formato Keep a Changelog e `SUPPORT.md`.
+  Documentação nos quatro modos do Diátaxis declarada em
+  `docs/DOCUMENTACAO.md`, exemplo executável como está escrito,
+  link relativo quebrado zero conferido por ferramenta no CI e
+  onboarding pelo caminho do README em minutos. Documentação
+  versionada separada é N/A sem versão pública paralela: o documento
+  acompanha a release.
+- ESP-19 Release e supply chain: aplicado. Tag SemVer com release e
+  notas por versão, SBOM anexado e atestação de proveniência do
+  workflow de release. Canal estável e de prévia declarados em
+  `docs/RELEASE.md`, com verificação da atestação por quem consome
+  em `scripts/verificar-atestacao.sh`, identidade do assinante
+  conferida e caminho offline com bundle registrado.
+- ESP-20 Observabilidade: aplicado. Fronteira de erro acessível na
+  interface por `observabilidade-ui.js`, sem vazar dado pessoal.
+  Runbook em `docs/RUNBOOK.md` com sinais, recuperação, postmortem
+  sem culpa, painel de operação e custo de observabilidade zero
+  declarado. Alerta de uptime que fecha só na recuperação e alerta
+  por taxa de queima do orçamento de erro em janelas múltiplas no
+  runbook e em `docs/SLO.md`, com calculadora executável. Métricas
+  RED em serviço e USE em recurso declaradas por superfície no
+  runbook; tracing distribuído é N/A sem serviço próprio em rede e
+  log estruturado vale onde há serviço, sem dado pessoal.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo de ML ou IA e sem conjunto de dados publicado; limiares determinísticos por estrutura e contexto com validade. Veredito determinístico auditável dispensa cartão de modelo, e a avaliação humana amostral vale para mudança de regra, registrada no cartão de dados quando houver conjunto.

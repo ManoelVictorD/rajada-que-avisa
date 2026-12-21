@@ -1,0 +1,16 @@
+name: Melhoria
+description: Propor uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: dor
+    attributes:
+      label: Qual dor isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+    validations:
+      required: true

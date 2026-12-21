@@ -1,0 +1,37 @@
+# Trava do canario A49: a URL https do canary token precisa estar no
+# README e no THREAT-MODEL. A URL nunca e acessada, so lida dos arquivos.
+name: Canario A49 (trava)
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  canary:
+    name: URL do canario presente (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Conferir canario plantado (sem acessar a URL)
+        run: |
+          fail=0
+          for f in README.md THREAT-MODEL.md; do
+            if grep -qE 'https://[a-z0-9]+\.canarytokens\.com/' "$f"; then
+              echo "OK: $f contem a URL https do canario"
+            else
+              echo "FALHA (A49): $f sem URL https do canario"
+              fail=1
+            fi
+          done
+          exit $fail

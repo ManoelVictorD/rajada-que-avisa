@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajada que Avisa: o vento medido no seu ponto</title>
+<meta name="description" content="ESP32 com anemômetro local que mede a rajada no ponto e avisa quando ela cruza o limiar do toldo, da placa e da cobertura. Simulador completo sem hardware.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#27313b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rajada que Avisa">
+<meta property="og:description" content="ESP32 com anemômetro local que mede a rajada no ponto e avisa quando ela cruza o limiar do toldo, da placa e da cobertura. Simulador completo sem hardware.">
+<meta property="og:url" content="https://manoelvictord.github.io/rajada-que-avisa/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rajada que Avisa", "url": "https://manoelvictord.github.io/rajada-que-avisa/", "description": "ESP32 com anemômetro local que mede a rajada no ponto e avisa quando ela cruza o limiar do toldo, da placa e da cobertura. Simulador completo sem hardware.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="pular skip-link" href="#simulador">Pular para o simulador</a>
+<header class="faixa-topo">
+  <p class="placa">Estação de sinalização do quintal</p>
+  <p class="faixa-nota">Alerta regional não mede a sua rua. Este aparelho mede.</p>
+</header>
+
+<div class="cabecalho">
+  <div class="titulo-bloco">
+    <h1>Rajada<br>que Avisa</h1>
+    <p class="subtitulo">O anemômetro no mastro conta a rajada no ponto e cruza com o limiar do seu toldo, da sua placa e da sua cobertura. Você recolhe antes do tranco, não depois que o objeto voou.</p>
+  </div>
+  <div class="sinal estado-carregando" id="carimbo" data-estado="carregando" role="status" aria-live="polite" aria-busy="true">
+    <span class="sinal-rotulo">Sinal agora</span>
+    <span class="sinal-texto" id="sinal-texto">Carregando a estação...</span>
+  </div>
+</div>
+
+<main>
+  <section class="painel" id="simulador" aria-labelledby="titulo-simulador">
+    <div class="painel-cabeca">
+      <span class="numero" aria-hidden="true">01</span>
+      <h2 id="titulo-simulador">Simulador sem hardware</h2>
+    </div>
+    <p class="nota">Tudo nesta página roda no seu navegador, com valores que você informa. Não é medição em tempo real de nenhum sensor e nenhum limiar aqui é norma estrutural: são valores de projeto, ajustáveis.</p>
+
+    <div class="cenarios" role="group" aria-label="Cenários prontos">
+      <button type="button" data-cenario="calmo">Tarde calma</button>
+      <button type="button" data-cenario="subindo">Vento subindo</button>
+      <button type="button" data-cenario="recolher">Hora de recolher</button>
+      <button type="button" data-cenario="critico">Rajada de 82 km/h</button>
+      <button type="button" data-cenario="sem-leitura">Sensor sem leitura</button>
+    </div>
+
+    <div class="grade">
+      <div class="mastro" aria-hidden="true">
+        <svg class="biruta" id="biruta" viewBox="0 0 320 190" role="img">
+          <line x1="52" y1="18" x2="52" y2="178" class="poste"/>
+          <line x1="30" y1="178" x2="74" y2="178" class="poste"/>
+          <g id="biruta-corpo">
+            <path d="M52 34 L150 44 L150 62 L52 72 Z" class="faixa-a"/>
+            <path d="M150 44 L216 50 L216 58 L150 62 Z" class="faixa-b"/>
+            <path d="M216 50 L272 53 L272 56 L216 58 Z" class="faixa-a"/>
+          </g>
+          <circle cx="52" cy="53" r="7" class="aro"/>
+        </svg>
+        <p class="numero-rajada"><span id="numero-rajada">58</span><span class="unidade">km/h</span></p>
+        <p class="mastro-nota">Rajada informada no simulador. A biruta levanta conforme o vento que você marca.</p>
+      </div>
+
+      <form id="form-estrutura" novalidate>
+        <label for="nome">Nome da estrutura</label>
+        <input id="nome" name="nome" type="text" maxlength="60" value="Toldo da loja" autocomplete="off">
+        <label for="tipo">Tipo de estrutura</label>
+        <select id="tipo" name="tipo">
+          <option value="objeto-solto">Objeto solto, guarda-sol e varal</option>
+          <option value="toldo-e-placa" selected>Toldo e placa</option>
+          <option value="equipamento-externo">Equipamento em área externa</option>
+          <option value="cobertura-leve">Cobertura leve e telhado</option>
+          <option value="andaime-e-tapume">Andaime e tapume</option>
+          <option value="outro">Outra estrutura</option>
+        </select>
+        <label for="rajada">Rajada agora: <output id="rajada-saida" for="rajada">58 km/h</output></label>
+        <input id="rajada" name="rajada" type="range" min="0" max="140" step="1" value="58">
+        <div class="escala" aria-hidden="true">
+          <span>0</span><span id="marca-atencao">atenção</span><span id="marca-recolher">recolher</span><span id="marca-critico">crítico</span><span>140</span>
+        </div>
+        <label for="limiar-critico">Limiar crítico próprio em km/h (opcional)</label>
+        <input id="limiar-critico" name="limiar-critico" type="number" min="20" max="200" step="1" placeholder="Vazio usa o padrão da estrutura" autocomplete="off">
+        <label class="caixa"><input id="leitura" type="checkbox" checked> Anemômetro respondendo</label>
+        <p class="erro" id="erro-form" role="alert" hidden></p>
+        <div class="acoes">
+          <button type="submit" id="adicionar">Adicionar estrutura à estação</button>
+          <button type="button" id="limpar-estruturas" class="secundario">Limpar estruturas</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <p class="rotulo-estado">Estado da estrutura em edição</p>
+      <p class="estado" id="estado">-</p>
+      <p id="acao">-</p>
+      <p class="margem" id="margem">-</p>
+      <div class="regua" role="img" aria-label="Rajada contra os limiares da estrutura" id="regua">
+        <div class="regua-preenchida" id="regua-preenchida"></div>
+        <span class="regua-marca" id="regua-marca-critico">crítico</span>
+      </div>
+    </div>
+
+    <h3>Estruturas na estação</h3>
+    <p id="resumo" class="resumo">Nenhuma estrutura ainda.</p>
+    <ul id="lista-estruturas" class="lista"></ul>
+    <p id="vazio-estruturas" class="vazio">A estação está vazia. Adicione o toldo, a placa e a cobertura que você quer vigiar para começar.</p>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-resposta">
+    <div class="painel-cabeca">
+      <span class="numero" aria-hidden="true">02</span>
+      <h2 id="titulo-resposta">Registrar a resposta à rajada</h2>
+    </div>
+    <p>O vento passou? Registre o que foi feito e o pico da rajada. Conferir a fixação depois é obrigatório: parafuso e amarração afrouxam no tranco.</p>
+    <form id="form-resposta" novalidate>
+      <label for="resp-estrutura">Estrutura</label>
+      <select id="resp-estrutura"></select>
+      <label for="resp-pico">Pico da rajada em km/h</label>
+      <input id="resp-pico" name="resp-pico" type="number" min="0" max="300" step="1" value="58">
+      <fieldset>
+        <legend>O que foi feito</legend>
+        <label class="caixa"><input type="checkbox" name="acao-resp" value="recolheu-objetos" checked> Recolheu objetos soltos</label>
+        <label class="caixa"><input type="checkbox" name="acao-resp" value="fechou-toldo-ou-janelas"> Fechou toldo, guarda-sol ou janelas</label>
+        <label class="caixa"><input type="checkbox" name="acao-resp" value="desligou-equipamento"> Desligou equipamento externo</label>
+        <label class="caixa"><input type="checkbox" name="acao-resp" value="conferiu-fixacao"> Conferiu a fixação depois da rajada</label>
+      </fieldset>
+      <p class="erro" id="erro-resp" role="alert" hidden></p>
+      <p class="sucesso" id="sucesso-resp" role="status" hidden></p>
+      <button type="submit">Registrar resposta</button>
+    </form>
+    <h3>Histórico de respostas</h3>
+    <ul id="lista-respostas" class="lista"></ul>
+    <p id="vazio-resp" class="vazio">Nenhuma resposta registrada ainda neste navegador. A primeira entra depois da primeira rajada forte.</p>
+    <div class="acoes">
+      <button type="button" id="exportar-csv" class="secundario">Exportar CSV</button>
+      <button type="button" id="exportar-json" class="secundario">Exportar JSON</button>
+      <button type="button" id="exportar-txt" class="secundario">Exportar relatório em texto</button>
+      <button type="button" id="limpar-historico" class="secundario">Apagar histórico</button>
+    </div>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-calibracao">
+    <div class="painel-cabeca">
+      <span class="numero" aria-hidden="true">03</span>
+      <h2 id="titulo-calibracao">Calibração do anemômetro</h2>
+    </div>
+    <p>Anemômetro de pulso fecha um contato a cada volta. A conta é pulsos por segundo vezes o fator do seu sensor. O fator padrão de 2,4 é ponto de partida declarado: confira na ficha do sensor ou na bancada.</p>
+    <div class="grade">
+      <div>
+        <label for="pulsos">Pulsos contados: <output id="pulsos-saida" for="pulsos">72</output></label>
+        <input id="pulsos" type="range" min="0" max="300" step="1" value="72">
+        <label for="segundos">Janela de contagem em segundos: <output id="segundos-saida" for="segundos">3</output></label>
+        <input id="segundos" type="range" min="1" max="10" step="1" value="3">
+        <label for="fator">Fator do sensor em km/h por pulso por segundo</label>
+        <input id="fator" type="number" min="0.1" max="20" step="0.1" value="2.4">
+      </div>
+      <div>
+        <p class="resultado-calibracao" id="resultado-calibracao" aria-live="polite">-</p>
+        <label for="leitura-adc">Supervisão do cabo no ADC: <output id="leitura-saida" for="leitura-adc">2400</output></label>
+        <input id="leitura-adc" type="range" min="0" max="4095" step="10" value="2400">
+        <p class="resultado-calibracao" id="resultado-supervisao" aria-live="polite">-</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel contexto" aria-labelledby="titulo-contexto">
+    <div class="painel-cabeca">
+      <span class="numero" aria-hidden="true">04</span>
+      <h2 id="titulo-contexto">Por que agora: o alerta laranja</h2>
+    </div>
+    <div id="contexto-inmet"></div>
+    <div id="contexto-alerta"></div>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-hardware">
+    <div class="painel-cabeca">
+      <span class="numero" aria-hidden="true">05</span>
+      <h2 id="titulo-hardware">O aparelho de verdade</h2>
+    </div>
+    <div class="grade">
+      <div>
+        <h3>Materiais</h3>
+        <ul class="materiais">
+          <li>Placa ESP32 (devkit) com fonte USB de 5 V</li>
+          <li>Anemômetro de copos com contato reed de pulso</li>
+          <li>Resistores de supervisão de fim de linha (10k e 1k)</li>
+          <li>Três LEDs (verde, amarelo, vermelho) com resistores de 220 ohm</li>
+          <li>Buzzer ativo de 5 V e botão de reconhecimento</li>
+          <li>Mastro ou suporte firme, acima da estrutura vigiada, e caixa estanque</li>
+        </ul>
+        <p class="nota">Sem preço aqui de propósito: preço muda por loja e cidade. Confira antes de comprar e nunca pague por lista de materiais.</p>
+      </div>
+      <div>
+        <h3>Ligação</h3>
+        <table>
+          <thead><tr><th>Peça</th><th>Pino do ESP32</th></tr></thead>
+          <tbody>
+            <tr><td>Anemômetro reed com supervisão (sinal)</td><td>GPIO 34</td></tr>
+            <tr><td>Botão de reconhecimento</td><td>GPIO 26</td></tr>
+            <tr><td>LED verde / amarelo / vermelho</td><td>GPIO 25 / 33 / 32</td></tr>
+            <tr><td>Buzzer</td><td>GPIO 14</td></tr>
+          </tbody>
+        </table>
+        <p>Segurar o botão reconhece o alerta e silencia o buzzer por um tempo, sem apagar o registro da maior rajada. Com Wi-Fi configurado, a página local mostra rajada, estado e maior rajada, e aceita reconhecer e silenciar com token. Sem configuração, funciona offline, sem nenhuma senha padrão.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Rajada que Avisa é projeto aberto (MIT) de Manoel Victor Duarte. Não substitui o alerta oficial do INMET, a Defesa Civil nem o cálculo da sua estrutura.</p>
+  <p><a href="https://github.com/ManoelVictorD/rajada-que-avisa">Código, firmware e documentação no GitHub</a></p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

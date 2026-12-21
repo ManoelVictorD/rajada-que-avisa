@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/rajada-que-avisa/security/advisories/new
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/rajada-que-avisa/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/rajada-que-avisa/blob/main/SECURITY.md

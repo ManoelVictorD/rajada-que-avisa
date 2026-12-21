@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+reports/
+.pio/
+firmware/.pio/
+firmware/src/secrets.h
+*.log
+.DS_Store
