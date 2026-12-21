@@ -54,7 +54,15 @@
     {
       "name": "Ver a rajada",
       "short_name": "Ver a rajada",
-      "url": "./#simulador"
+      "description": "Abre direto no simulador da rajada e do limiar da estrutura",
+      "url": "./#simulador",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
