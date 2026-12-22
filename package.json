@@ -19,6 +19,7 @@
     "coverage": "node scripts/coverage-check.mjs",
     "frescor": "python3 scripts/frescor-dados.py",
     "lint": "eslint .",
+    "design-lint": "node scripts/design-lint.mjs",
     "mutation": "node scripts/mutation-check.mjs",
     "perf": "node scripts/perf-budget.mjs",
     "quality": "node tests/visual-regression.mjs",
