@@ -187,3 +187,33 @@ a { color: #8a3c06; }
 button, input:not([type=checkbox]):not([type=radio]), select, textarea, a[href] { min-height: 44px; }
 label:has(> input[type=checkbox]), label:has(> input[type=radio]) { min-height: 44px; }
 :target { scroll-margin-top: 1rem; }
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .sinal[data-estado="atencao"],
+  .sinal[data-estado="recolher"],
+  .sinal[data-estado="critico"],
+  .erro,
+  .sucesso,
+  .vazio {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .sinal[data-estado="critico"] { outline: 2px solid Highlight; border-style: dashed; }
+  .sinal[data-estado="atencao"] { border-style: dotted; }
+  .sucesso { outline: 1px solid Highlight; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}

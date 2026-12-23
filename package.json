@@ -24,7 +24,7 @@
     "perf": "node scripts/perf-budget.mjs",
     "quality": "node tests/visual-regression.mjs",
     "screenshot": "node tests/visual-regression.mjs",
-    "test": "node --test tests/core.test.mjs tests/fuzz.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/fuzz.test.mjs tests/forced-colors-esp16.test.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "knip": "knip",
     "links": "node scripts/verificar-links.mjs",
