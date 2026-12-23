@@ -1,7 +1,7 @@
 {
   "description": "ESP32 com anemômetro local que mede a rajada no ponto e avisa quando ela cruza o limiar da estrutura, com simulador sem hardware.",
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
+    "@eslint/js": "^10.0.1",
     "axe-core": "^4.14.1",
     "eslint": "^9.39.1",
     "knip": "6.57.0",
