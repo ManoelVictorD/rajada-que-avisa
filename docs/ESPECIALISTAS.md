@@ -185,3 +185,5 @@ comando em `docs/PROVISIONAMENTO-ESP09.md` e
 `tools/provisionar_hardware.sh`, que recusa sem hardware. Veredito
 ESP-09: PASSA no provado em software/CI; o físico está nomeado com
 prova, não como pendência de software.
+
+- ESP-20 Observabilidade e incidente, 2026-12-23: PASSA após `docs/RUNBOOK.md` passar a separar aparelho ESP32 e simulador, com janela de rajada, histerese e anti-rollback nomeados; versão anterior reprovada por similaridade entre repos.
