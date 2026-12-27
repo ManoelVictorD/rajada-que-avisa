@@ -187,3 +187,7 @@ ESP-09: PASSA no provado em software/CI; o físico está nomeado com
 prova, não como pendência de software.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA após `docs/RUNBOOK.md` passar a separar aparelho ESP32 e simulador, com janela de rajada, histerese e anti-rollback nomeados; versão anterior reprovada por similaridade entre repos.
+
+## ESP-01 Produto: passada de 27/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `ccedd0f06f44` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
