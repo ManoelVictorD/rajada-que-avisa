@@ -191,3 +191,15 @@ prova, não como pendência de software.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `ccedd0f06f44` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Anemômetro local, A200 em 31/12/2026
+
+HEAD base a65b8c6f8a3965d853353d48ee7270a23eadd825. Correção real desta passada: o webhook enviava o token do aparelho em cabeçalho HTTP na rede local; agora assina o corpo com HMAC SHA-256 e o segredo não viaja.
+
+1. ESP-08 N/A: sem janela desktop, só simulador web, página local do ESP32 e firmware; Electron e Tauri ausentes dos manifestos.
+2. ESP-09 PASSA: inventário em docs/COMUNICACAO-SEGURA-ESP09.md segundo ETSI EN 303 645 cláusula 5.5, rotas que mudam estado só com token em tempo constante e webhook privado assinado sem parâmetro crítico legível.
+3. ESP-10 PASSA: sintoma é a página local não mostrar o estado da estrutura; causa interna é banda de supervisão, baldes de pulso e registro serial, em docs/SLO.md.
+4. ESP-11 N/A: token único do aparelho não é conta de pessoa; sem cadastro nem recuperação.
+5. ESP-12 PASSA: padrão por linguagem em docs/CODIFICACAO-SEGURA.md para JavaScript, C++ e Python, com ESLint e formato reprovando violação. Dependência minimatch elevada para 11.0.31 por override.
+6. ESP-13 N/A: vento e estrutura não são dado pessoal e o PRIVACY.md declara nenhum tratamento desse tipo; sem operador.
+7. ESP-14 PASSA: MC/DC de limiaresDe em tests/a200-especialistas.test.mjs, limiar finito e faixa aceita decidindo o limiar próprio.

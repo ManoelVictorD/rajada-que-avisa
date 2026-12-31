@@ -22,6 +22,7 @@
 #include <HTTPClient.h>
 #include <WebServer.h>
 #include <WiFi.h>
+#include <mbedtls/md.h>
 #else
 #define RAJADA_TEM_REDE 0
 #endif
@@ -124,12 +125,27 @@ void enviarWebhookSeConfigurado() {
     Serial.println("webhook recusado: endereco nao e privado/local");
     return;
   }
+  const String corpo = jsonStatus(millis());
+  unsigned char resumo[32];
+  mbedtls_md_context_t ctx;
+  mbedtls_md_init(&ctx);
+  const bool assinado =
+      mbedtls_md_setup(&ctx, mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), 1) == 0 &&
+      mbedtls_md_hmac_starts(&ctx, reinterpret_cast<const unsigned char*>(RAJADA_TOKEN),
+                             strlen(RAJADA_TOKEN)) == 0 &&
+      mbedtls_md_hmac_update(&ctx, reinterpret_cast<const unsigned char*>(corpo.c_str()),
+                             corpo.length()) == 0 &&
+      mbedtls_md_hmac_finish(&ctx, resumo) == 0;
+  mbedtls_md_free(&ctx);
+  if (!assinado) return;
+  char assinatura[65];
+  for (int i = 0; i < 32; ++i) snprintf(assinatura + i * 2, 3, "%02x", resumo[i]);
   HTTPClient http;
   http.setTimeout(3000);
   if (http.begin(RAJADA_WEBHOOK_URL)) {
     http.addHeader("Content-Type", "application/json");
-    http.addHeader("X-Rajada-Token", RAJADA_TOKEN);
-    http.POST(jsonStatus(millis()));
+    http.addHeader("X-Rajada-Signature", String("sha256=") + assinatura);
+    http.POST(corpo);
     http.end();
   }
 #endif
