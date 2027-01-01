@@ -28,3 +28,13 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Vento não espera reunião, mas chamado sem critério vira sirene muda.
+Chama-se uma pessoa quando o limiar de rajada deixa de avisar no ponto
+medido ou avisa sem vento, quando há ação possível na hora (trocar o
+sensor, reverter firmware, ajustar o limiar da estrutura) e quando o
+dano aparece fora da tela, como toldo e placa expostos sem aviso.
+Telemetria atrasada, captura visual divergente e bateria em queda
+programada ficam em registro e painel até virarem sintoma.

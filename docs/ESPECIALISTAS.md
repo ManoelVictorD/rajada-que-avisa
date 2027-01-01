@@ -203,3 +203,29 @@ HEAD base a65b8c6f8a3965d853353d48ee7270a23eadd825. Correção real desta passad
 5. ESP-12 PASSA: padrão por linguagem em docs/CODIFICACAO-SEGURA.md para JavaScript, C++ e Python, com ESLint e formato reprovando violação. Dependência minimatch elevada para 11.0.31 por override.
 6. ESP-13 N/A: vento e estrutura não são dado pessoal e o PRIVACY.md declara nenhum tratamento desse tipo; sem operador.
 7. ESP-14 PASSA: MC/DC de limiaresDe em tests/a200-especialistas.test.mjs, limiar finito e faixa aceita decidindo o limiar próprio.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+ESP-15, N/A: página do simulador sem imagem de conteúdo na varredura; o que existe é ícone SVG, capturas de manifesto e baseline visual da regressão, nenhum candidato a srcset e sizes.
+
+ESP-16, PASSA conferida: título único e descritivo do vento medido no ponto; limiar, histórico e estado do sensor vivem na mesma página do simulador, sem vista separada e sem endereço de ninguém no título.
+
+ESP-17, PASSA aplicada: destino ilegível do verificar-links agora declara que vira erro de link nomeado, nunca aprovado; service worker e frame-buster já justificavam a captura no lugar, e o check-links ganhou a nota do arquivo pulado.
+
+ESP-18, PASSA aplicada: .env.example novo separa os segredos ESP09 de assinatura, sem valor, das variáveis de QA CHROMIUM_PATH, RAJADA_CAPTURAS e RAJADA_ATUALIZAR_BASELINES; proteção de .env acrescentada ao .gitignore, que não tinha nenhuma.
+
+ESP-19, PASSA conferida: dependency review só em pull request, fail-on-severity high, action pelo SHA completo, relida no workflow desta passada.
+
+ESP-20, PASSA aplicada: SLO com critério de chamado do vento no ponto, aviso falhando com ação possível e estrutura exposta juntos; telemetria atrasada fica em painel.
+
+ESP-21, N/A: limiar de rajada é regra física com histerese sobre leitura do anemômetro; nenhum treino, inferência, embedding ou biblioteca de modelo na busca, sem superfície de esquema.

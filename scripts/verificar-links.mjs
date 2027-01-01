@@ -23,6 +23,8 @@ function existe(destino) {
     const tipo = fstatSync(fd);
     return tipo.isFile() || tipo.isDirectory();
   } catch {
+    // Caminho ilegivel ou inexistente conta como destino ausente e
+    // vira erro de link nomeado logo abaixo, nunca link aprovado.
     return false;
   } finally {
     if (fd !== undefined) closeSync(fd);
